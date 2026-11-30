@@ -18,10 +18,11 @@ novemeber = 30
 
 root = Tk()
 frm = ttk.Frame(root, padding=10)
-frm.grid()
+frm.pack()
 root.title("Apple Maturity Calculator")
-ttk.Label(frm, text="Apple Maturity Calculator").grid(column=0, row=0)
-ttk.Button(frm, text="Quit", command=root.destroy).grid(column=1, row=0)
-root.minsize(320,240)
+
+ttk.Label(frm, text="Apple Maturity Calculator", justify="center", font=("Times New Roman", 50)).pack(padx=50)
+ttk.Button(frm, text="Quit", command=root.destroy).pack(anchor=S,padx=50, pady=300)
+root.minsize(500,500)
 root.mainloop()
 
