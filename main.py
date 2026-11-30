@@ -3,9 +3,6 @@ from tkinter import *
 from tkinter import messagebox
 from tkinter import ttk
 
-Red_Delicious = 147
-Golden_Delicious = 143
-Fuji = 165
 month = None
 day = None
 variety = None
