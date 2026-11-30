@@ -41,6 +41,10 @@ ttk.Label(frm, text="Day of the month").pack(anchor="w", pady=(10, 0))
 day_entry = ttk.Entry(frm)
 day_entry.pack(fill="x")
 
+def calculate_maturity(month, day, variety):
+    maturity_date =""
+    return maturity_date
+
 
 def input_date():
     global month, day
@@ -58,12 +62,17 @@ def input_date():
     month = selected_month
     day = selected_day
     messagebox.showinfo("Date entered", f"{month} {day}")
+    maturity_date = calculate_maturity(month, day, variety)
+    maturity_date_output.set(str(maturity_date))
 
 
 def print_date():
     question = input("Do you want to print date? ")
     if question == "y":
         print(month,day)
+
+
+
 ttk.Button(frm, text="Input Date", command=input_date).pack(pady=10)
 maturity_date_output = StringVar(value="Not calculated")
 ttk.Label(frm, text="Maturity date:").pack(anchor="w")
