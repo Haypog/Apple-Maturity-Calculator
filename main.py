@@ -1,13 +1,13 @@
 import math
 from tkinter import *
 from tkinter import messagebox
-
 from tkinter import ttk
 
 Red_Delicious = 147
 Golden_Delicious = 143
 Fuji = 165
-
+month = None
+day = None
 
 root = Tk()
 frm = ttk.Frame(root, padding=10)
@@ -43,24 +43,31 @@ day_entry.pack(fill="x")
 
 
 def input_date():
-    month = month_dropdown.get()
+    global month, day
+    selected_month = month_dropdown.get()
     try:
-        day = int(day_entry.get())
+        selected_day = int(day_entry.get())
     except ValueError:
         messagebox.showerror("Invalid date", "Enter a numeric day of the month.")
         return
 
-    if month not in month_days or not 1 <= day <= month_days[month]:
+    if selected_month not in month_days or not 1 <= selected_day <= month_days[selected_month]:
         messagebox.showerror("Invalid date", "Choose a month and enter a valid day.")
         return
 
+    month = selected_month
+    day = selected_day
     messagebox.showinfo("Date entered", f"{month} {day}")
 
 
+def print_date():
+    question = input("Do you want to print date? ")
+    if question == "y":
+        print(month,day)
 ttk.Button(frm, text="Input Date", command=input_date).pack(pady=10)
 maturity_date_output = StringVar(value="Not calculated")
 ttk.Label(frm, text="Maturity date:").pack(anchor="w")
 ttk.Label(frm, textvariable=maturity_date_output).pack(anchor="w")
 ttk.Button(frm, text="Quit", command=root.destroy).pack(side=BOTTOM, anchor=S, pady=10)
+root.after(10_000, print_date)
 root.mainloop()
-
