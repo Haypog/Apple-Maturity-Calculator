@@ -11,10 +11,10 @@ April = 30
 May = 31
 june = 30
 july = 31
-august = 31
-september = 30
-october = 31
-novemeber = 30
+August = 31
+September = 30
+October = 31
+Novemeber = 30
 
 root = Tk()
 frm = ttk.Frame(root, padding=10)
