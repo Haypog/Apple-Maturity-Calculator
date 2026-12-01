@@ -1,4 +1,4 @@
-import math
+from datetime import date, timedelta
 from tkinter import *
 from tkinter import messagebox
 from tkinter import ttk
@@ -39,6 +39,20 @@ month_days = {
     "October": 31,
     "November": 30,
 }
+month_numbers = {
+    "January": 1,
+    "February": 2,
+    "March": 3,
+    "April": 4,
+    "May": 5,
+    "June": 6,
+    "July": 7,
+    "August": 8,
+    "September": 9,
+    "October": 10,
+    "November": 11,
+    "December": 12,
+}
 ttk.Label(frm, text="Variety").pack(anchor="w")
 variety_dropdown = ttk.Combobox(
     frm,
@@ -57,6 +71,9 @@ month_dropdown.pack(fill="x")
 ttk.Label(frm, text="Day of the month (Bloom Date)").pack(anchor="w", pady=(10, 0))
 day_entry = ttk.Entry(frm)
 day_entry.pack(fill="x")
+ttk.Label(frm, text="Year of bloom").pack(anchor="w", pady=(10, 0))
+year_entry = ttk.Entry(frm)
+year_entry.pack(fill="x")
 
 def input_date():
     global month, day, variety
@@ -64,25 +81,21 @@ def input_date():
     selected_variety = variety_dropdown.get()
     try:
         selected_day = int(day_entry.get())
-    except ValueError:
-        messagebox.showerror("Invalid date", "Enter a numeric day of the month.")
+        selected_year = int(year_entry.get())
+        bloom_date = date(selected_year, month_numbers[selected_month], selected_day)
+    except (ValueError, KeyError):
+        messagebox.showerror("Invalid date", "Enter a valid bloom month, day, and year.")
         return
 
     if selected_variety not in varieties:
         messagebox.showerror("Invalid variety", "Choose an apple variety.")
         return
 
-    if selected_month not in month_days or not 1 <= selected_day <= month_days[selected_month]:
-        messagebox.showerror("Invalid date", "Choose a month and enter a valid day.")
-        return
-
-
     month = selected_month
     day = selected_day
     variety = selected_variety
-    messagebox.showinfo("Date entered", f"{month} {day}")
-    maturity_date = calculate_maturity(month, day, variety)
-    maturity_date_output.set(str(maturity_date))
+    maturity_date = calculate_maturity(bloom_date, variety)
+    maturity_date_output.set(maturity_date.strftime("%B %d, %Y"))
 
 
 def print_date():
@@ -90,9 +103,8 @@ def print_date():
         print(month,day, variety)
     root.after(60_000, print_date)
 
-def calculate_maturity(month, day, variety):
-    maturity_date =""
-    return maturity_date
+def calculate_maturity(bloom_date, variety):
+    return bloom_date + timedelta(days=varieties[variety])
 
 ttk.Button(frm, text="Input Date", command=input_date).pack(pady=10)
 maturity_date_output = StringVar(value="Not calculated")
