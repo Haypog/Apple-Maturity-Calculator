@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate apple maturity dates from bloom dates and practice with a date-calculation quiz.">
+  <title>Apple Maturity Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Orchard planning</p>
+      <h1>Apple Maturity Calculator</h1>
+      <p class="intro">Estimate when your apples may be ready based on their variety and bloom date.</p>
+      <p class="notice">Please note that this is an estimation.</p>
+    </header>
+
+    <section class="card" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculate a maturity date</h2>
+      <form id="calculator-form">
+        <label for="variety">Apple variety</label>
+        <select id="variety" name="variety" required>
+          <option value="">Choose a variety</option>
+          <option value="Red Delicious">Red Delicious</option>
+          <option value="Golden Delicious">Golden Delicious</option>
+          <option value="Fuji">Fuji</option>
+          <option value="Gala">Gala</option>
+          <option value="McIntosh">McIntosh</option>
+          <option value="Honeycrisp">Honeycrisp</option>
+        </select>
+
+        <label for="month">Month of bloom</label>
+        <select id="month" name="month" required>
+          <option value="">Choose a month</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+        </select>
+
+        <div class="date-fields">
+          <div>
+            <label for="day">Day of bloom</label>
+            <input id="day" name="day" type="number" min="1" max="31" step="1" inputmode="numeric" required>
+          </div>
+          <div>
+            <label for="year">Year of bloom</label>
+            <input id="year" name="year" type="number" min="1" max="9999" step="1" inputmode="numeric" placeholder="YYYY" required>
+          </div>
+        </div>
+
+        <button class="button button-primary" type="submit">Calculate maturity date</button>
+      </form>
+
+      <p id="calculator-feedback" class="feedback" role="alert"></p>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <span class="result-label">Estimated maturity date</span>
+        <output id="maturity-result" for="variety month day year">Not calculated</output>
+      </div>
+    </section>
+
+    <section class="card quiz-card" aria-labelledby="quiz-heading">
+      <div>
+        <h2 id="quiz-heading">Practice your date calculations</h2>
+        <p>Try the maturity-date calculations for three apple varieties.</p>
+      </div>
+      <button id="open-quiz" class="button button-secondary" type="button">Open practice quiz</button>
+    </section>
+
+    <footer>Estimates are based on the number of days from bloom to maturity for each variety.</footer>
+  </main>
+
+  <dialog id="quiz-dialog" aria-labelledby="quiz-title">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">Date practice</p>
+        <h2 id="quiz-title">Practice Quiz</h2>
+      </div>
+      <button id="close-quiz" class="icon-button" type="button" aria-label="Close quiz">&times;</button>
+    </div>
+
+    <p>Calculate the maturity date for each variety using this bloom date:</p>
+    <p id="question-date" class="question-date" aria-live="polite"></p>
+
+    <label for="work-area">Work area</label>
+    <textarea id="work-area" rows="4" placeholder="Show your calculations here"></textarea>
+
+    <form id="quiz-form">
+      <fieldset>
+        <legend>Your maturity dates (MM/DD/YYYY)</legend>
+        <label for="answer-fuji">Fuji</label>
+        <input id="answer-fuji" name="Fuji" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY">
+        <label for="answer-red-delicious">Red Delicious</label>
+        <input id="answer-red-delicious" name="Red Delicious" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY">
+        <label for="answer-golden-delicious">Golden Delicious</label>
+        <input id="answer-golden-delicious" name="Golden Delicious" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY">
+      </fieldset>
+      <p id="quiz-feedback" class="feedback quiz-feedback" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="button button-primary" type="submit">Check answers</button>
+        <button id="next-question" class="button button-secondary" type="button">Next question</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
