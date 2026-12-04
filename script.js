@@ -123,7 +123,7 @@ quizForm.addEventListener("submit", (event) => {
     const correctAnswer = addDays(currentBloomDate, varietyDays[variety]);
     return answer.getTime() === correctAnswer.getTime()
       ? `${variety}: Correct!`
-      : `${variety}: Not quite — try again.`;
+      : `${variety}: Not quite, try again.`;
   });
 
   quizFeedback.textContent = results.join("\n");
