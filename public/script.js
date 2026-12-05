@@ -16,6 +16,7 @@ const quizDialog = document.querySelector("#quiz-dialog");
 const quizForm = document.querySelector("#quiz-form");
 const questionDateOutput = document.querySelector("#question-date");
 const quizFeedback = document.querySelector("#quiz-feedback");
+const suggestionsDialog = document.querySelector("#suggestions-dialog");
 const quizVarieties = ["Fuji", "Red Delicious", "Golden Delicious"];
 let currentBloomDate = null;
 
@@ -108,6 +109,14 @@ document.querySelector("#open-quiz").addEventListener("click", () => {
 
 document.querySelector("#close-quiz").addEventListener("click", () => {
   quizDialog.close();
+});
+
+document.querySelector("#open-suggestions").addEventListener("click", () => {
+  suggestionsDialog.showModal();
+});
+
+document.querySelector("#close-suggestions").addEventListener("click", () => {
+  suggestionsDialog.close();
 });
 
 document.querySelector("#next-question").addEventListener("click", newQuestion);
