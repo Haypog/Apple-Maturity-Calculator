@@ -19,7 +19,6 @@ const quizFeedback = document.querySelector("#quiz-feedback");
 const suggestionsDialog = document.querySelector("#suggestions-dialog");
 const quizVarieties = ["Fuji", "Red Delicious", "Golden Delicious"];
 let currentBloomDate = null;
-
 function makeUTCDate(year, month, day) {
   const result = new Date(0);
   result.setUTCHours(0, 0, 0, 0);
@@ -136,4 +135,14 @@ quizForm.addEventListener("submit", (event) => {
   });
 
   quizFeedback.textContent = results.join("\n");
+});
+
+const dialog = document.getElementById("rootdialog");
+
+document.getElementById("openBtnroot").addEventListener("click", () => {
+  dialog.showModal();
+});
+
+document.getElementById("closeBtnroot").addEventListener("click", () => {
+  dialog.close();
 });
